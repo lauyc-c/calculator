@@ -1,3 +1,7 @@
+let prevNum = 0;
+let nextNum = 0;
+let operator;
+
 function add(a, b) {
   return +a + +b;
 }
