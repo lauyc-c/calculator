@@ -1,0 +1,65 @@
+* {
+  box-sizing: border-box;
+  border-radius: 4px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+div {
+  border: 1px solid lightgray;
+  background-color: white;
+}
+
+#calculator {
+  padding: 8px;
+  background-color: gray;
+  width: fit-content;
+}
+
+#display {
+  font-size: x-large;
+  margin: 16px 0;
+  padding: 0.75em 0.5em 0.25em;
+  text-align: right;
+}
+
+#keys {
+  display: flex;
+  gap: 8px;
+}
+
+#numbers, #operators {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-style: none;
+}
+
+#numbers {
+  flex-wrap: wrap-reverse;
+  width: 270px;
+}
+
+#operators {
+  flex-flow: row wrap;
+  width: 160px;
+}
+
+/* Change flex property to set number of buttons per row. */
+button {
+  border: 1px solid black;
+  padding: 16px 16px;
+  font-size: large;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: darkgray;
+}
+
+#numbers button {
+  flex: 1 0 calc(33% - 16px);
+}
+
+#operators button {
+  flex: 1 0 calc(50% - 16px);
+}
