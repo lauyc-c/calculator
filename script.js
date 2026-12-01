@@ -1,6 +1,16 @@
 let prevNum = 0;
 let nextNum = 0;
-let operator;
+let operator = "";
+let lastClickedIsNumber = false;
+
+const numberButtons = document.querySelectorAll(".number");
+const displayScreen = document.querySelector("#display");
+if (!(displayScreen instanceof HTMLElement)) {
+  throw new Error("Display element not set");
+}
+displayScreen.innerText = "0";
+
+const clearButton = document.querySelector("#clear");
 
 function add(a, b) {
   return +a + +b;
@@ -36,3 +46,28 @@ function operate(num1, num2, operator) {
       throw new Error("Invalid operator");
   }
 }
+
+// Input is displayed based on lastClickedIsNumber and type of button clicked.
+// When number button clicked, set and display nextNum. Set lastClickedIsNumber == true.
+// If an operator is clicked, and operator already has a valid value, call operate function.
+// Set the result of operate to prevNum, and display it. Clear nextNum. Set lastClickedIsNumber == false.
+// Rinse and repeat, until execute sign is clicked.
+numberButtons.forEach((button) => {
+  button.addEventListener("click", (e) => {
+    if (displayScreen.innerText === "0" && e.target.innerText === "0") {
+      return;
+    }
+
+    nextNum = lastClickedIsNumber ? Number(nextNum + e.target.innerText) : Number(e.target.innerText);
+    displayScreen.innerText = nextNum;
+    lastClickedIsNumber = true;
+  });
+});
+
+clearButton.addEventListener("click", () => {
+  prevNum = 0;
+  nextNum = 0;
+  operator = "";
+  displayScreen.innerText = "0";
+  lastClickedIsNumber = false;
+});
