@@ -2,8 +2,10 @@ let prevNum = 0;
 let nextNum = 0;
 let operator = "";
 let lastClickedIsNumber = false;
+const MAX_EXPONENT = 1000000000;
 
 const numberButtons = document.querySelectorAll(".number");
+const operatorButtons = document.querySelectorAll(".operator");
 const displayScreen = document.querySelector("#display");
 if (!(displayScreen instanceof HTMLElement)) {
   throw new Error("Display element not set");
@@ -47,11 +49,6 @@ function operate(num1, num2, operator) {
   }
 }
 
-// Input is displayed based on lastClickedIsNumber and type of button clicked.
-// When number button clicked, set and display nextNum. Set lastClickedIsNumber == true.
-// If an operator is clicked, and operator already has a valid value, call operate function.
-// Set the result of operate to prevNum, and display it. Clear nextNum. Set lastClickedIsNumber == false.
-// Rinse and repeat, until execute sign is clicked.
 numberButtons.forEach((button) => {
   button.addEventListener("click", (e) => {
     if (displayScreen.innerText === "0" && e.target.innerText === "0") {
@@ -61,6 +58,26 @@ numberButtons.forEach((button) => {
     nextNum = lastClickedIsNumber ? Number(nextNum + e.target.innerText) : Number(e.target.innerText);
     displayScreen.innerText = nextNum;
     lastClickedIsNumber = true;
+  });
+});
+
+// TODO: Add try/catch for divide by 0 error, and update display text.
+operatorButtons.forEach((button) => {
+  button.addEventListener("click", (e) => {
+    if (lastClickedIsNumber) {
+      if (operator !== "" && operator !== "=") {
+        let result = operate(prevNum, nextNum, operator);
+        prevNum = Math.round(result * MAX_EXPONENT) / MAX_EXPONENT;
+      } else {
+        prevNum = nextNum;
+      }
+    }
+    
+    nextNum = 0;
+    operator = e.target.innerText;
+    displayScreen.innerText = prevNum;
+    
+    lastClickedIsNumber = false;
   });
 });
 
