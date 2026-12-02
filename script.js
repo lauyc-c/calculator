@@ -45,7 +45,7 @@ function operate(num1, num2, operator) {
     case "/":
       return divide(num1, num2);
     default:
-      throw new SyntaxError("Invalid operator");
+      throw new Error("Invalid operator");
   }
 }
 
