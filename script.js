@@ -49,10 +49,20 @@ function operate(num1, num2, operator) {
   }
 }
 
+function reset() {
+  prevNum = 0;
+  nextNum = 0;
+  operator = "";
+}
+
 numberButtons.forEach((button) => {
   button.addEventListener("click", (e) => {
     if (displayScreen.innerText === "0" && e.target.innerText === "0") {
       return;
+    }
+    
+    if (operator === "=") {
+      reset();
     }
 
     nextNum = lastClickedIsNumber ? Number(nextNum + e.target.innerText) : Number(e.target.innerText);
@@ -87,9 +97,7 @@ operatorButtons.forEach((button) => {
 });
 
 clearButton.addEventListener("click", () => {
-  prevNum = 0;
-  nextNum = 0;
-  operator = "";
+  reset();
   displayScreen.innerText = "0";
   lastClickedIsNumber = false;
 });
