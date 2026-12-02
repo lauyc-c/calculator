@@ -45,7 +45,7 @@ function operate(num1, num2, operator) {
     case "/":
       return divide(num1, num2);
     default:
-      throw new Error("Invalid operator");
+      throw new SyntaxError("Invalid operator");
   }
 }
 
@@ -61,23 +61,28 @@ numberButtons.forEach((button) => {
   });
 });
 
-// TODO: Add try/catch for divide by 0 error, and update display text.
 operatorButtons.forEach((button) => {
   button.addEventListener("click", (e) => {
-    if (lastClickedIsNumber) {
-      if (operator !== "" && operator !== "=") {
-        let result = operate(prevNum, nextNum, operator);
-        prevNum = Math.round(result * MAX_EXPONENT) / MAX_EXPONENT;
-      } else {
-        prevNum = nextNum;
+    try {
+      if (lastClickedIsNumber) {
+        if (operator !== "" && operator !== "=") {
+          let result = operate(prevNum, nextNum, operator);
+          prevNum = Math.round(result * MAX_EXPONENT) / MAX_EXPONENT;
+        } else {
+          prevNum = nextNum;
+        }
       }
+      
+      displayScreen.innerText = prevNum;
+    } catch (err) {
+      if (err instanceof Error) {
+        displayScreen.innerText = `${err.name}: ${err.message}`;
+      }
+    } finally {
+      nextNum = 0;
+      operator = e.target.innerText;
+      lastClickedIsNumber = false;
     }
-    
-    nextNum = 0;
-    operator = e.target.innerText;
-    displayScreen.innerText = prevNum;
-    
-    lastClickedIsNumber = false;
   });
 });
 
