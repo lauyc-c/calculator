@@ -1,5 +1,5 @@
-let prevNum = 0;
-let nextNum = 0;
+let prevNum = "0";
+let nextNum = "0";
 let operator = "";
 let lastClickedIsNumber = false;
 const MAX_EXPONENT = 1000000000000000;
@@ -31,7 +31,7 @@ function multiply(a, b) {
 }
 
 function divide(a, b) {
-  if (b === 0) {
+  if (b === 0 || b === "0") {
     throw new Error("Cannot divide by 0");
   }
 
@@ -54,8 +54,8 @@ function operate(num1, num2, operator) {
 }
 
 function reset() {
-  prevNum = 0;
-  nextNum = 0;
+  prevNum = "0";
+  nextNum = "0";
   operator = "";
 }
 
@@ -69,7 +69,7 @@ numberButtons.forEach((button) => {
       reset();
     }
 
-    nextNum = lastClickedIsNumber ? Number(nextNum + e.target.innerText) : Number(e.target.innerText);
+    nextNum = lastClickedIsNumber ? nextNum + e.target.innerText : e.target.innerText;
     displayScreen.innerText = nextNum;
     lastClickedIsNumber = true;
   });
@@ -84,7 +84,7 @@ operatorButtons.forEach((button) => {
       if (lastClickedIsNumber) {
         if (operator !== "" && operator !== "=") {
           let result = operate(prevNum, nextNum, operator);
-          prevNum = Math.round(result * MAX_EXPONENT) / MAX_EXPONENT;
+          prevNum = String(Math.round(result * MAX_EXPONENT) / MAX_EXPONENT);
         } else {
           prevNum = nextNum;
         }
