@@ -2,7 +2,7 @@ let prevNum = 0;
 let nextNum = 0;
 let operator = "";
 let lastClickedIsNumber = false;
-const MAX_EXPONENT = 1000000000;
+const MAX_EXPONENT = 1000000000000000;
 
 const numberButtons = document.querySelectorAll(".number");
 const operatorButtons = document.querySelectorAll(".operator");
