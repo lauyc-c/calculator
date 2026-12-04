@@ -14,6 +14,10 @@ displayScreen.innerText = "0";
 
 const clearButton = document.querySelector("#clear");
 
+const checkNumerValidity = function (input) {
+  return typeof input === "number" && Number.isFinite(input);
+};
+
 function add(a, b) {
   return +a + +b;
 }
@@ -74,6 +78,9 @@ numberButtons.forEach((button) => {
 operatorButtons.forEach((button) => {
   button.addEventListener("click", (e) => {
     try {
+      if (!checkNumerValidity(Number(nextNum))) {
+        throw new TypeError("Invalid input value");
+      }
       if (lastClickedIsNumber) {
         if (operator !== "" && operator !== "=") {
           let result = operate(prevNum, nextNum, operator);
