@@ -14,6 +14,7 @@ displayScreen.innerText = "0";
 
 const clearButton = document.querySelector("#clear");
 const decimalButton = document.querySelector("#decimal");
+const backspaceButton = document.querySelector("#back");
 
 const checkNumerValidity = function (input) {
   return typeof input === "number" && Number.isFinite(input);
@@ -126,6 +127,17 @@ decimalButton.addEventListener("click", () => {
   nextNum += ".";
   displayScreen.innerText = nextNum;
   lastClickedIsNumber = true;
+});
+
+backspaceButton.addEventListener("click", () => {
+  if (nextNum === "0") {
+    return;
+  } else if (nextNum.length === 1) {
+    nextNum = "0";
+  } else {
+    nextNum = nextNum.substring(0, nextNum.length - 1);
+  }
+  displayScreen.innerText = nextNum;
 });
 
 clearButton.addEventListener("click", () => {
