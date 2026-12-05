@@ -13,9 +13,22 @@ if (!(displayScreen instanceof HTMLElement)) {
 displayScreen.innerText = "0";
 
 const clearButton = document.querySelector("#clear");
+const decimalButton = document.querySelector("#decimal");
 
 const checkNumerValidity = function (input) {
   return typeof input === "number" && Number.isFinite(input);
+};
+
+const decimalPointCountOverLimit = function (stringNum) {
+  const charToMatch = ".";
+  let matchCount = 0;
+  for (const char of stringNum) {
+    if (char === charToMatch) {
+      matchCount++;
+    }
+  }
+
+  return matchCount >= 1;
 };
 
 function add(a, b) {
@@ -101,6 +114,18 @@ operatorButtons.forEach((button) => {
       lastClickedIsNumber = false;
     }
   });
+});
+
+decimalButton.addEventListener("click", () => {
+  if (decimalPointCountOverLimit(nextNum)) return;
+
+  if (operator === "=") {
+    reset();
+  }
+
+  nextNum += ".";
+  displayScreen.innerText = nextNum;
+  lastClickedIsNumber = true;
 });
 
 clearButton.addEventListener("click", () => {
