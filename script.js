@@ -15,6 +15,7 @@ displayScreen.innerText = "0";
 const clearButton = document.querySelector("#clear");
 const decimalButton = document.querySelector("#decimal");
 const backspaceButton = document.querySelector("#back");
+const randomNumberButton = document.querySelector("#random");
 
 const checkNumerValidity = function (input) {
   return typeof input === "number" && Number.isFinite(input);
@@ -87,6 +88,17 @@ numberButtons.forEach((button) => {
     displayScreen.innerText = nextNum;
     lastClickedIsNumber = true;
   });
+});
+
+randomNumberButton.addEventListener("click", () => {
+  if (operator === "=") {
+    reset();
+  }
+
+  const value = String(Math.random());
+  nextNum = value;
+  displayScreen.innerText = nextNum;
+  lastClickedIsNumber = true;
 });
 
 operatorButtons.forEach((button) => {
