@@ -96,7 +96,7 @@ operatorButtons.forEach((button) => {
         displayScreen.innerText = `${err.name}: ${err.message}`;
       }
     } finally {
-      nextNum = 0;
+      nextNum = "0";
       operator = e.target.innerText;
       lastClickedIsNumber = false;
     }
