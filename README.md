@@ -1,6 +1,8 @@
 # Calculator - The Odin Project
 
-A browser-based calculator built using basic HTML, CSS and JavaScript.
+A browser-based calculator built using basic HTML, CSS and JavaScript. It is created as part of [The Odin Project](https://www.theodinproject.com/) curriculum.
+
+[Visit the live site](https://lauyc-c.github.io/calculator/)
 
 ## Features
 
@@ -15,3 +17,7 @@ A browser-based calculator built using basic HTML, CSS and JavaScript.
 1. **HTML**: Structure and layout.
 2. **CSS**: Button alignment with flexbox, and display.
 3. **JavaScript**: Calculation logic and number display via event listeners.
+
+## Attributions
+
+- Creator: [Cappi Lau](https://github.com/lauyc-c)
